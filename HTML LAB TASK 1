@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Graphics Scene</title>
+</head>
+<body>
+
+<h2>My First Graphics Scene</h2>
+
+<canvas id="canvas" width="600" height="400" style="border:1px solid black;"></canvas>
+
+<script>
+
+let canvas = document.getElementById("canvas");
+let ctx = canvas.getContext("2d");
+
+// Sun position
+let sunX = 80;
+
+// Grass animation angle
+let angle = 0;
+
+function drawScene() {
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 🌌 Sky
+    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, "#4FC3F7");
+    gradient.addColorStop(1, "#B3E5FC");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 600, 400);
+
+    // 🌿 Green Ground
+    ctx.fillStyle = "#00C853";
+    ctx.fillRect(0, 300, 600, 100);
+
+    // 🌱 Animated Grass
+    ctx.strokeStyle = "#006400";
+
+    for (let i = 0; i < 600; i += 8) {
+        ctx.beginPath();
+        ctx.moveTo(i, 300);
+        ctx.lineTo(i + Math.sin(angle + i * 0.1) * 5, 290);
+        ctx.stroke();
+    }
+
+    // ☀ Sun Rays
+    ctx.strokeStyle = "#FFB300";
+
+    for (let i = 0; i < 360; i += 20) {
+
+        let rad = i * Math.PI / 180;
+
+        let x1 = sunX + Math.cos(rad) * 35;
+        let y1 = 80 + Math.sin(rad) * 35;
+
+        let x2 = sunX + Math.cos(rad) * 50;
+        let y2 = 80 + Math.sin(rad) * 50;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    }
+
+    // ☀ Dark Yellow Sun
+    ctx.beginPath();
+    ctx.arc(sunX, 80, 30, 0, 2 * Math.PI);
+    ctx.fillStyle = "#FF8F00";
+    ctx.fill();
+
+    // 🏠 Beautiful House Color
+    ctx.fillStyle = "#FF7043";
+    ctx.fillRect(250, 220, 120, 80);
+
+    // 🔺 Roof
+    ctx.beginPath();
+    ctx.moveTo(250, 220);
+    ctx.lineTo(370, 220);
+    ctx.lineTo(310, 170);
+    ctx.closePath();
+    ctx.fillStyle = "#BF360C";
+    ctx.fill();
+
+    // 🚪 Door
+    ctx.fillStyle = "#4E342E";
+    ctx.fillRect(300, 250, 30, 50);
+
+    // 🪟 Windows
+    ctx.fillStyle = "#E1F5FE";
+    ctx.fillRect(265, 240, 25, 25);
+    ctx.fillRect(335, 240, 25, 25);
+
+    // ☀ Move Sun
+    sunX += 1;
+
+    if (sunX > 650) {
+        sunX = -50;
+    }
+
+    // 🌱 Grass Movement
+    angle += 0.05;
+
+    // Repeat animation
+    requestAnimationFrame(drawScene);
+}
+
+// Start Animation
+drawScene();
+
+</script>
+
+</body>
+</html>
